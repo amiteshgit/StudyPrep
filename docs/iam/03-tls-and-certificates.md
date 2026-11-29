@@ -858,5 +858,5 @@ Use ACME with cert-manager or a mesh CA, alert when any certificate is within a 
 ---
 
 :::info[Where to next]
-Go back to [OAuth 2.0 in Depth](./02-oauth.md) to see how tokens and mTLS work together between services, or to [IAM Basics](./01-iam-basics.md) for the wider picture of identity. To see where certificates live in a cluster (Secrets, Ingress), see [Kubernetes](../kubernetes.md).
+Go back to [OAuth 2.0 in Depth](./02-oauth.md) to see how tokens and mTLS work together between services, or to [IAM Basics](./01-iam-basics.md) for the wider picture of identity. To see where certificates live in a cluster (Secrets, Ingress), see [Kubernetes](../kubernetes.md). And to see how the client found the server's IP in the first place, read [DNS](../networking/01-dns.md).
 :::

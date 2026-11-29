@@ -1,12 +1,12 @@
 ---
 id: intro
 slug: /
-title: StudyPrep
+title: Study Prep Amitesh - JPMC
 sidebar_position: 1
 description: Interview questions with simple answers and code, for Spring Boot and Java.
 ---
 
-# StudyPrep
+# Study Prep Amitesh - JPMC
 
 Interview questions with **simple answers and working code**. Each answer starts with a short line you can say out loud, then explains the idea behind it.
 
@@ -17,6 +17,7 @@ Interview questions with **simple answers and working code**. Each answer starts
 | [Spring Boot](./spring-boot-interview.md) | 45 questions: basics, beans, configuration, web, data and transactions, production, security, testing, modern Boot, and design scenarios |
 | [Java](./java-interview.md) | 48 questions: core language, strings, collections, generics and streams, memory and the JVM, concurrency, modern Java, and design |
 | [IAM](./iam/01-iam-basics.md) | A short guide with diagrams: authentication vs authorization, SSO, JWT, OAuth 2.0 and OIDC, access control models, AWS IAM, and 8 interview questions. Plus [OAuth 2.0 in Depth](./iam/02-oauth.md): roles, tokens, the authorization server, every grant type, and how OAuth fits frontend apps and Java microservices (BFF, gateway, client credentials, token exchange). And [TLS and Certificates](./iam/03-tls-and-certificates.md): keys, certificates, root, intermediate and leaf, CAs and signing, the handshake, cipher suites, mTLS, and file formats (PEM, DER, PFX, PKCS 12, JKS) |
+| [Networking: DNS](./networking/01-dns.md) | How a name becomes an IP address: the name tree, resolvers, root, TLD and authoritative servers, caching and TTLs, record types (A, CNAME, MX, TXT, SRV, CAA), registrars and delegation, DNS traffic routing, DNS in Kubernetes and Java, DNSSEC and DNS over HTTPS, troubleshooting, and 8 interview questions |
 | [Kubernetes](./kubernetes.md) | Explained with a shipping port picture: containers, pods, nodes, the kubelet, the control plane and worker nodes, namespaces, ReplicaSets and Deployments (rolling updates and rollbacks), what happens on deploy and on node failure, zones and regions, Services and Ingress, config and secrets, probes and resources, RBAC, everyday commands, troubleshooting, and 12 interview questions |
 | [DSA](./dsa/index.md) | 15 LeetCode problems in 5 pages: arrays and strings, searching and linked lists, heaps and stacks, trees and graphs, and dynamic programming. Each has a diagram, a dry run, and a tested Java solution |
 | [AI Engineering](./ai-engineering.md) | The five most important steps for building products on AI models: define the problem, model and prompt, knowledge and tools (RAG), evaluation, and safe shipping, plus 7 interview questions |
