@@ -98,6 +98,7 @@ const config = {
               { label: '9. Video Streaming', to: '/system-design/video-streaming' },
               { label: 'Q&A: How Would You...', to: '/system-design-questions' },
               { label: 'Q&A: Complex Designs', to: '/system-design-questions/complex-designs' },
+              { label: 'Networking: DNS', to: '/networking/dns' },
             ],
           },
           {
