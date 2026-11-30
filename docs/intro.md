@@ -1,12 +1,12 @@
 ---
 id: intro
 slug: /
-title: Study Prep Amitesh - JPMC
+title: StudyPrep
 sidebar_position: 1
 description: Interview questions with simple answers and code, for Spring Boot and Java.
 ---
 
-# Study Prep Amitesh - JPMC
+# StudyPrep
 
 Interview questions with **simple answers and working code**. Each answer starts with a short line you can say out loud, then explains the idea behind it.
 
