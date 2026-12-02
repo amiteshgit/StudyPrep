@@ -103,6 +103,11 @@ const config = {
               { label: 'Networking: UDP and QUIC', to: '/networking/udp-and-quic' },
               { label: 'Networking: HTTP', to: '/networking/http' },
               { label: 'Networking: Load Balancers', to: '/networking/load-balancers' },
+              { label: 'Networking: API Gateways', to: '/networking/api-gateways' },
+              { label: 'Networking: Service Mesh', to: '/networking/service-mesh' },
+              { label: 'Microservices: Resilience Patterns', to: '/microservices/resilience-patterns' },
+              { label: 'Microservices: Kafka', to: '/microservices/kafka' },
+              { label: 'Microservices: Observability', to: '/microservices/observability' },
             ],
           },
           {

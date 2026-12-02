@@ -513,5 +513,5 @@ Use DNS or anycast to choose a region, and real load balancers inside each regio
 ---
 
 :::info[Where to next]
-Load balancers sit on top of everything earlier in this section: [DNS](./01-dns.md) for global routing, [TCP](./02-tcp.md) and [UDP and QUIC](./03-udp-and-quic.md) for layer 4, and [HTTP](./04-http.md) for layer 7. To see where they fit in full designs, go to [System Design](../system-design/index.md), and for Services and Ingress in a cluster, see [Kubernetes](../kubernetes.md).
+Next, [API Gateways](./06-api-gateways.md) adds API policies on top of load balancing. Load balancers sit on top of everything earlier in this section: [DNS](./01-dns.md) for global routing, [TCP](./02-tcp.md) and [UDP and QUIC](./03-udp-and-quic.md) for layer 4, and [HTTP](./04-http.md) for layer 7. To see where they fit in full designs, go to [System Design](../system-design/index.md), and for Services and Ingress in a cluster, see [Kubernetes](../kubernetes.md).
 :::
