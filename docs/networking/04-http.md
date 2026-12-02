@@ -2,7 +2,7 @@
 id: http
 slug: /networking/http
 title: HTTP
-sidebar_label: 3. HTTP
+sidebar_label: 4. HTTP
 description: How HTTP works, covering requests and responses, methods, status codes, headers, cookies, connections, HTTP/1.1 vs HTTP/2 vs HTTP/3, caching, CORS, proxies, WebSockets and SSE, Java and Spring Boot clients, security headers, and troubleshooting, with diagrams.
 ---
 
@@ -332,7 +332,7 @@ But HTTP/2 still runs on **one TCP connection**. If one TCP packet is lost, TCP 
 
 ### HTTP/3: HTTP over QUIC
 
-**HTTP/3** replaces TCP with **QUIC**, which runs on **UDP** and handles reliability **per stream**. A lost packet now delays only the stream it belonged to.
+**HTTP/3** replaces TCP with **QUIC**, which runs on **UDP** and handles reliability **per stream**. A lost packet now delays only the stream it belonged to. [UDP and QUIC](./03-udp-and-quic.md) explains QUIC in depth.
 
 | | HTTP/1.1 (1997) | HTTP/2 (2015) | HTTP/3 (2022) |
 | --- | --- | --- | --- |

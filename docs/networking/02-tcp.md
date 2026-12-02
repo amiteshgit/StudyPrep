@@ -180,7 +180,7 @@ There are two ways the sender finds out something is lost:
 
 **SACK** (Selective Acknowledgement) lets the receiver also say exactly which later blocks it already has, so the sender resends only the gaps. It is on by default almost everywhere.
 
-The receiver **never hands bytes to the app out of order**. If bytes 2001 to 3000 are missing, the app doesn't see 3001 to 4000 either, even though they arrived. That is **head-of-line blocking**, and it is why HTTP/2 on one TCP connection can stall all its streams on a single lost packet (see [HTTP](./03-http.md)).
+The receiver **never hands bytes to the app out of order**. If bytes 2001 to 3000 are missing, the app doesn't see 3001 to 4000 either, even though they arrived. That is **head-of-line blocking**, and it is why HTTP/2 on one TCP connection can stall all its streams on a single lost packet (see [HTTP](./04-http.md)).
 
 :::info[TCP is a stream, not messages]
 TCP delivers a **stream of bytes**, with no message boundaries. Two `write()` calls of 100 bytes can arrive as one `read()` of 200 bytes, or as reads of 37 and 163. Every protocol on top of TCP must add its own **framing**: a length prefix (Kafka, gRPC, PostgreSQL) or a delimiter (HTTP/1.1 headers end with an empty line). Forgetting this is the most common bug in hand-written socket code.
@@ -302,7 +302,7 @@ stateDiagram-v2
 
 UDP suits data where **late is as bad as lost** (a video frame from 2 seconds ago is useless) and short request-reply exchanges like DNS.
 
-**QUIC**, under HTTP/3, is the modern middle ground: it runs over UDP but builds its own reliability, ordering **per stream**, congestion control, and built-in TLS 1.3. That removes TCP's head-of-line blocking between streams and saves a round trip on set-up. See [HTTP](./03-http.md).
+**QUIC**, under HTTP/3, is the modern middle ground: it runs over UDP but builds its own reliability, ordering **per stream**, congestion control, and built-in TLS 1.3. That removes TCP's head-of-line blocking between streams and saves a round trip on set-up. See [UDP and QUIC](./03-udp-and-quic.md).
 
 ---
 
@@ -491,5 +491,5 @@ Send TCP or app-level keepalives more often than the middlebox's idle timeout, l
 ---
 
 :::info[Where to next]
-TCP gives you a reliable pipe. Next, [TLS and Certificates](../iam/03-tls-and-certificates.md) shows how that pipe is made private and how the server proves who it is, and [HTTP](./03-http.md) shows the requests and responses that travel inside it. Go back to [DNS](./01-dns.md) for how the client found the address in the first place.
+TCP gives you a reliable pipe. Next, [UDP and QUIC](./03-udp-and-quic.md) shows the alternatives to TCP. [TLS and Certificates](../iam/03-tls-and-certificates.md) shows how the pipe is made private and how the server proves who it is. [HTTP](./04-http.md) shows the requests and responses that travel inside it. Go back to [DNS](./01-dns.md) for how the client found the address in the first place.
 :::

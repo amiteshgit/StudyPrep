@@ -100,6 +100,7 @@ const config = {
               { label: 'Q&A: Complex Designs', to: '/system-design-questions/complex-designs' },
               { label: 'Networking: DNS', to: '/networking/dns' },
               { label: 'Networking: TCP', to: '/networking/tcp' },
+              { label: 'Networking: UDP and QUIC', to: '/networking/udp-and-quic' },
               { label: 'Networking: HTTP', to: '/networking/http' },
             ],
           },
