@@ -548,5 +548,5 @@ DNSSEC is enabled by the zone owner and checked by resolvers, using a chain of k
 ---
 
 :::info[Where to next]
-DNS tells the client **where** to connect. [TLS and Certificates](../iam/03-tls-and-certificates.md) shows how it then checks **who** is there and encrypts the connection. For DNS inside a cluster, see Services in [Kubernetes](../kubernetes.md). For load balancers, CDNs, and multi-region routing, see [System Design](../system-design/index.md).
+Next, [HTTP](./02-http.md) shows what the client says once it is connected. DNS tells the client **where** to connect. [TLS and Certificates](../iam/03-tls-and-certificates.md) shows how it then checks **who** is there and encrypts the connection. For DNS inside a cluster, see Services in [Kubernetes](../kubernetes.md). For load balancers, CDNs, and multi-region routing, see [System Design](../system-design/index.md).
 :::
