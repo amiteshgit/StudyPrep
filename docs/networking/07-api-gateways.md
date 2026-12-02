@@ -2,13 +2,13 @@
 id: api-gateways
 slug: /networking/api-gateways
 title: API Gateways
-sidebar_label: 6. API Gateways
+sidebar_label: 7. API Gateways
 description: How API gateways work, covering routing, authentication, rate limiting, aggregation and the BFF pattern, request flow, gateway patterns and anti-patterns, Spring Cloud Gateway, products, high availability, and troubleshooting, with diagrams.
 ---
 
 # API Gateways
 
-The [Load Balancers](./05-load-balancers.md) page spread requests across **copies of one service**. But a microservice system has **many different services**: orders, payments, users, search. Clients shouldn't need to know all of them, and every service shouldn't have to repeat the same checks for tokens, rate limits, and logging. An **API gateway** is the single front door that handles those shared jobs and sends each request to the right service.
+The [Load Balancers](./06-load-balancers.md) page spread requests across **copies of one service**. But a microservice system has **many different services**: orders, payments, users, search. Clients shouldn't need to know all of them, and every service shouldn't have to repeat the same checks for tokens, rate limits, and logging. An **API gateway** is the single front door that handles those shared jobs and sends each request to the right service.
 
 We will use one picture all the way through: **the reception desk of a large office building**.
 
@@ -115,7 +115,7 @@ flowchart TB
     GW2 --> S
 ```
 
-The gateway runs as **several instances**, with a [load balancer](./05-load-balancers.md) in front of them. Inside, the [service mesh](./07-service-mesh.md) handles calls between services.
+The gateway runs as **several instances**, with a [load balancer](./06-load-balancers.md) in front of them. Inside, the [service mesh](./08-service-mesh.md) handles calls between services.
 
 ---
 
@@ -195,7 +195,7 @@ Destinations are usually **service names**, resolved through service discovery o
 
 ## 7. Authentication at the gateway
 
-The gateway is the natural place for the **first** security check. The [OAuth](../iam/02-oauth.md) page covers tokens in depth. The gateway's part:
+The gateway is the natural place for the **first** security check. The [OAuth](../security/iam/02-oauth.md) page covers tokens in depth. The gateway's part:
 
 ```mermaid
 flowchart TB
@@ -210,7 +210,7 @@ flowchart TB
 | **Token exchange** | Swap for a narrower token per service (RFC 8693) | Least privilege across many services |
 | **Phantom token** | Clients hold an **opaque** token. The gateway swaps it for a **JWT** inside | Hide token contents from outside, keep fast checks inside |
 | **API keys** | Identify the calling app, often with a plan | Partner and public APIs. Not user identity |
-| **BFF with cookies** | Browser holds a session cookie. The BFF holds tokens and adds them | Web apps (see the BFF section in [OAuth](../iam/02-oauth.md)) |
+| **BFF with cookies** | Browser holds a session cookie. The BFF holds tokens and adds them | Web apps (see the BFF section in [OAuth](../security/iam/02-oauth.md)) |
 
 :::warning[The gateway is the first check, not the only one]
 If services trust anything that comes past the gateway, then any route mistake, or anyone who gets inside the network, reaches them unchecked. **Every service still validates the token** (audience and scopes). This is the zero trust rule from the OAuth page.
@@ -457,5 +457,5 @@ Full API management products also give developer portals, keys, plans, and billi
 ---
 
 :::info[Where to next]
-The gateway handles traffic **coming in**. Next, [Service Mesh](./07-service-mesh.md) covers traffic **between** services: mTLS, retries, and traffic splitting without changing code. For the security side, see [OAuth 2.0 in Depth](../iam/02-oauth.md), and for the algorithms behind limits, see [Rate Limiter](../system-design/05-rate-limiter.md).
+The gateway handles traffic **coming in**. Next, [Service Mesh](./08-service-mesh.md) covers traffic **between** services: mTLS, retries, and traffic splitting without changing code. For the security side, see [OAuth 2.0 in Depth](../security/iam/02-oauth.md), and for the algorithms behind limits, see [Rate Limiter](../system-design/05-rate-limiter.md).
 :::

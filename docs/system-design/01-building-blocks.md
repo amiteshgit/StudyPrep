@@ -64,7 +64,7 @@ flowchart LR
 If a server keeps no user data in its own memory, any server can handle any request. Keep sessions in a shared cache or in a token such as a JWT. You can then add or remove servers freely. This is called **horizontal scaling**.
 :::
 
-For layer 4 vs layer 7, health checks, draining, and more algorithms, see [Load Balancers](../networking/05-load-balancers.md).
+For layer 4 vs layer 7, health checks, draining, and more algorithms, see [Load Balancers](../networking/06-load-balancers.md).
 
 ---
 
@@ -291,6 +291,8 @@ What a queue gives you:
 Most queues may deliver the same message twice. Make workers **idempotent**, meaning doing the job twice has the same effect as once. For example, store a processed message ID and skip repeats.
 :::
 
+**Go deeper:** [Kafka](../microservices/02-kafka.md) covers partitions, consumer groups, delivery guarantees, and ordering in detail.
+
 ---
 
 ## 9. CAP theorem
@@ -344,6 +346,6 @@ Consistent hashing keeps the other servers' keys in place. Protect the database 
 
 ---
 
-:::info[Next page]
+:::info[Where to next]
 You now have the parts. Spreading data across machines raises hard questions: what if a node dies, who is in charge, which copy is right? [Distributed Systems Fundamentals](./02-distributed-systems.md) answers them before we start designing.
 :::

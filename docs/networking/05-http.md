@@ -2,13 +2,13 @@
 id: http
 slug: /networking/http
 title: HTTP
-sidebar_label: 4. HTTP
+sidebar_label: 5. HTTP
 description: How HTTP works, covering requests and responses, methods, status codes, headers, cookies, connections, HTTP/1.1 vs HTTP/2 vs HTTP/3, caching, CORS, proxies, WebSockets and SSE, Java and Spring Boot clients, security headers, and troubleshooting, with diagrams.
 ---
 
 # HTTP
 
-The [DNS](./01-dns.md) page turned a name into an IP address. [TCP](./02-tcp.md) opened a reliable connection to it, and [TLS](../iam/03-tls-and-certificates.md) made that connection private. But a connection is just a pipe for bytes. **HTTP** is the language spoken inside that pipe: how a client asks for something and how a server answers. Every REST API, every web page, and most calls between microservices use it.
+The [DNS](./01-dns.md) page turned a name into an IP address. [TCP](./02-tcp.md) opened a reliable connection to it, and [TLS](./04-tls-and-certificates.md) made that connection private. But a connection is just a pipe for bytes. **HTTP** is the language spoken inside that pipe: how a client asks for something and how a server answers. Every REST API, every web page, and most calls between microservices use it.
 
 We will use one picture all the way through: **ordering at a restaurant**.
 
@@ -72,7 +72,7 @@ flowchart TB
 | --- | --- | --- |
 | DNS | Find the IP for a name | [DNS](./01-dns.md) |
 | TCP or QUIC | Deliver bytes reliably and in order | [TCP](./02-tcp.md), and section 8 here |
-| TLS | Encrypt and prove who the server is | [TLS and Certificates](../iam/03-tls-and-certificates.md) |
+| TLS | Encrypt and prove who the server is | [TLS and Certificates](./04-tls-and-certificates.md) |
 | **HTTP** | Say what you want and get an answer | This page |
 
 ---
@@ -220,7 +220,7 @@ Headers are `Name: value` lines. Names are **not** case-sensitive (HTTP/2 and HT
 | `Accept` | Request | Formats the client **wants back** |
 | `Content-Length` | Both | Body size in bytes |
 | `Transfer-Encoding: chunked` | Both | The body comes in pieces, size not known up front (HTTP/1.1) |
-| `Authorization` | Request | Credentials, usually `Bearer` plus a token (see [OAuth](../iam/02-oauth.md)) |
+| `Authorization` | Request | Credentials, usually `Bearer` plus a token (see [OAuth](../security/iam/02-oauth.md)) |
 | `Cookie` / `Set-Cookie` | Request / Response | Send a cookie / ask the browser to store one |
 | `Cache-Control` | Both | How the response may be cached |
 | `ETag` / `If-None-Match` | Response / Request | Version label / "only send if it changed" |
@@ -276,7 +276,7 @@ Set-Cookie: SID=abc123; Secure; HttpOnly; SameSite=Lax; Path=/; Max-Age=3600
 | `Domain` / `Path` | Which hosts and paths receive it | Keep the scope narrow |
 | `Max-Age` / `Expires` | When it expires | No `Max-Age` means it dies when the browser closes |
 
-The [OAuth](../iam/02-oauth.md) page's **BFF** (Backend for Frontend) pattern uses exactly this: the browser holds only a `Secure`, `HttpOnly` session cookie, and tokens stay on the server.
+The [OAuth](../security/iam/02-oauth.md) page's **BFF** (Backend for Frontend) pattern uses exactly this: the browser holds only a `Secure`, `HttpOnly` session cookie, and tokens stay on the server.
 
 ---
 
@@ -635,7 +635,7 @@ curl -o /dev/null -s -w "dns %{time_namelookup}  connect %{time_connect}  tls %{
 
 **In short:** DNS lookup, TCP (or QUIC) connection, TLS handshake, HTTP request, server work, HTTP response, then the browser renders and fetches more resources.
 
-The browser checks its cache first. Then it resolves the name ([DNS](./01-dns.md)), connects, checks the certificate ([TLS](../iam/03-tls-and-certificates.md)), and sends `GET /` with headers like `Host` and cookies. The request may pass a CDN, a load balancer, and a gateway. The HTML response leads to more requests for CSS, scripts, and images, mostly over the same HTTP/2 or HTTP/3 connection.
+The browser checks its cache first. Then it resolves the name ([DNS](./01-dns.md)), connects, checks the certificate ([TLS](./04-tls-and-certificates.md)), and sends `GET /` with headers like `Host` and cookies. The request may pass a CDN, a load balancer, and a gateway. The HTML response leads to more requests for CSS, scripts, and images, mostly over the same HTTP/2 or HTTP/3 connection.
 
 ### 2. PUT vs PATCH vs POST?
 
@@ -694,5 +694,5 @@ Choose SSE when only the server sends updates: it is simple, works through proxi
 ---
 
 :::info[Where to next]
-You have now followed a request all the way: [DNS](./01-dns.md) finds the server, [TLS](../iam/03-tls-and-certificates.md) secures the connection, and HTTP carries the request and response. To see who is allowed to make the request, read [OAuth 2.0 in Depth](../iam/02-oauth.md). Next, [Load Balancers](./05-load-balancers.md) shows how requests are spread across many servers. To see HTTP at scale with CDNs and caches, see [System Design](../system-design/index.md).
+You have now followed a request all the way: [DNS](./01-dns.md) finds the server, [TLS](./04-tls-and-certificates.md) secures the connection, and HTTP carries the request and response. To see who is allowed to make the request, read [OAuth 2.0 in Depth](../security/iam/02-oauth.md). Next, [Load Balancers](./06-load-balancers.md) shows how requests are spread across many servers. To see HTTP at scale with CDNs and caches, see [System Design](../system-design/index.md).
 :::

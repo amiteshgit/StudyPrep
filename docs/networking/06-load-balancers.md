@@ -2,13 +2,13 @@
 id: load-balancers
 slug: /networking/load-balancers
 title: Load Balancers
-sidebar_label: 5. Load Balancers
+sidebar_label: 6. Load Balancers
 description: How load balancers work, covering layer 4 vs layer 7, packet forwarding modes, balancing algorithms, health checks, sticky sessions, TLS, client IPs, connection draining, long-lived connections, global load balancing, Kubernetes and microservices, high availability, and troubleshooting, with diagrams.
 ---
 
 # Load Balancers
 
-The [HTTP](./04-http.md) page followed one request to one server. Real systems run **many** copies of each service, because one server can't take all the traffic and any server can die. Something has to decide **which copy gets each request**, and stop sending to the broken ones. That is a **load balancer**. [Building Blocks](../system-design/01-building-blocks.md) introduced it in a few lines. This page goes inside.
+The [HTTP](./05-http.md) page followed one request to one server. Real systems run **many** copies of each service, because one server can't take all the traffic and any server can die. Something has to decide **which copy gets each request**, and stop sending to the broken ones. That is a **load balancer**. [Building Blocks](../system-design/01-building-blocks.md) introduced it in a few lines. This page goes inside.
 
 We will use one picture all the way through: **a supermarket with many checkout counters**.
 
@@ -254,7 +254,7 @@ Keep session state **outside** the server: in Redis (Spring Session), a database
 
 ## 9. TLS at the load balancer
 
-Where HTTPS is decrypted is a design choice. [TLS and Certificates](../iam/03-tls-and-certificates.md) covers certificates. Here is what the LB does:
+Where HTTPS is decrypted is a design choice. [TLS and Certificates](./04-tls-and-certificates.md) covers certificates. Here is what the LB does:
 
 | Mode | LB behaviour | Use when |
 | --- | --- | --- |
@@ -277,7 +277,7 @@ With an L7 load balancer, the backend's TCP connection comes **from the LB**, no
 | `Forwarded` | L7 | The standard header with all of the above |
 | **PROXY protocol** | L4 | A short header the L4 LB adds at the start of the TCP stream with the client's IP and port |
 
-Your app must **trust these only from your own load balancers**, because clients can send fake ones. In Spring Boot, set `server.forward-headers-strategy` and the trusted proxy addresses. See [HTTP](./04-http.md).
+Your app must **trust these only from your own load balancers**, because clients can send fake ones. In Spring Boot, set `server.forward-headers-strategy` and the trusted proxy addresses. See [HTTP](./05-http.md).
 
 ---
 
@@ -309,7 +309,7 @@ sequenceDiagram
 In Kubernetes, removing a pod from the endpoints and sending it SIGTERM happen **in parallel**. If the app stops accepting connections instantly, the load balancer still sends a few requests to it for a moment, and those fail. A short **preStop sleep** plus **graceful shutdown** fixes it.
 :::
 
-**Timeouts must line up too.** The backend's keep-alive idle timeout must be **longer** than the LB's idle timeout (ALB's default is 60 s), or the backend may close a connection just as the LB reuses it, giving random 502s. See [HTTP](./04-http.md) and [TCP](./02-tcp.md).
+**Timeouts must line up too.** The backend's keep-alive idle timeout must be **longer** than the LB's idle timeout (ALB's default is 60 s), or the backend may close a connection just as the LB reuses it, giving random 502s. See [HTTP](./05-http.md) and [TCP](./02-tcp.md).
 
 ---
 
@@ -513,5 +513,5 @@ Use DNS or anycast to choose a region, and real load balancers inside each regio
 ---
 
 :::info[Where to next]
-Next, [API Gateways](./06-api-gateways.md) adds API policies on top of load balancing. Load balancers sit on top of everything earlier in this section: [DNS](./01-dns.md) for global routing, [TCP](./02-tcp.md) and [UDP and QUIC](./03-udp-and-quic.md) for layer 4, and [HTTP](./04-http.md) for layer 7. To see where they fit in full designs, go to [System Design](../system-design/index.md), and for Services and Ingress in a cluster, see [Kubernetes](../kubernetes.md).
+Next, [API Gateways](./07-api-gateways.md) adds API policies on top of load balancing. Load balancers sit on top of everything earlier in this section: [DNS](./01-dns.md) for global routing, [TCP](./02-tcp.md) and [UDP and QUIC](./03-udp-and-quic.md) for layer 4, and [HTTP](./05-http.md) for layer 7. To see where they fit in full designs, go to [System Design](../system-design/index.md), and for Services and Ingress in a cluster, see [Kubernetes](../kubernetes.md).
 :::

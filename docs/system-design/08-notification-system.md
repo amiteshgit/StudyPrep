@@ -219,6 +219,6 @@ A scheduled-send store holds messages with a "send at" time. A job moves due mes
 
 ---
 
-:::info[Next page]
+:::info[Where to next]
 The last design moves the heaviest data of all. In [Video Streaming](./09-video-streaming.md) we upload, process, and deliver huge video files to viewers worldwide.
 :::

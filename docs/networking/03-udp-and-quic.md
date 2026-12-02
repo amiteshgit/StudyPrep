@@ -240,7 +240,7 @@ sequenceDiagram
 Data sent in 0-RTT is encrypted, but an attacker who records it can **send it again**. The server can't tell the copy from the original. Only allow 0-RTT for **safe, idempotent** requests such as GET. Many servers accept 0-RTT only for those, or turn it off.
 :::
 
-The certificate check is exactly the same as in [TLS and Certificates](../iam/03-tls-and-certificates.md): QUIC uses TLS 1.3 inside, it just carries the messages in QUIC packets instead of a TCP stream.
+The certificate check is exactly the same as in [TLS and Certificates](./04-tls-and-certificates.md): QUIC uses TLS 1.3 inside, it just carries the messages in QUIC packets instead of a TCP stream.
 
 ---
 
@@ -499,5 +499,5 @@ If UDP 443 is blocked, the browser simply keeps using HTTP/2 over TCP.
 ---
 
 :::info[Where to next]
-You now know both transports. Next, [HTTP](./04-http.md) shows the requests and responses that run on top of them, including how HTTP/1.1, HTTP/2, and HTTP/3 differ. Go back to [TCP](./02-tcp.md) for the details QUIC rebuilds, or to [TLS and Certificates](../iam/03-tls-and-certificates.md) for the handshake QUIC carries inside.
+You now know both transports. Next, [TLS and Certificates](./04-tls-and-certificates.md) explains the handshake that TCP connections add on top and QUIC carries inside. After that, [HTTP](./05-http.md) shows the requests and responses, including how HTTP/1.1, HTTP/2, and HTTP/3 differ. Go back to [TCP](./02-tcp.md) for the details QUIC rebuilds.
 :::

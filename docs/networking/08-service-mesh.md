@@ -2,13 +2,13 @@
 id: service-mesh
 slug: /networking/service-mesh
 title: Service Mesh
-sidebar_label: 7. Service Mesh
+sidebar_label: 8. Service Mesh
 description: How a service mesh works, covering the data plane and control plane, sidecars and sidecarless designs, automatic mTLS and authorization, traffic splitting, retries and outlier detection, observability, costs, Istio examples, when to use one, and troubleshooting, with diagrams.
 ---
 
 # Service Mesh
 
-The [API Gateways](./06-api-gateways.md) page handled traffic **coming into** the system. But most calls in a microservice system happen **between** services: orders calls payments, payments calls fraud, fraud calls users. Each of those calls needs the same things: encryption, identity, timeouts, retries, load balancing, and metrics. A **service mesh** gives every service all of that **without changing its code**, by putting a small proxy next to it.
+The [API Gateways](./07-api-gateways.md) page handled traffic **coming into** the system. But most calls in a microservice system happen **between** services: orders calls payments, payments calls fraud, fraud calls users. Each of those calls needs the same things: encryption, identity, timeouts, retries, load balancing, and metrics. A **service mesh** gives every service all of that **without changing its code**, by putting a small proxy next to it.
 
 We will use one picture all the way through: **a company where every employee has a personal assistant**.
 
@@ -37,7 +37,7 @@ Come back to this table whenever a word confuses you. Each one is explained furt
 | **Sidecar** | A helper container running **next to** the app in the same pod | A personal assistant at your desk |
 | **Envoy** | A popular high-performance proxy, used by Istio and many others | A well-trained assistant |
 | **xDS** | "x Discovery Service" - the family of APIs the control plane uses to push config to Envoy | Head office's memo system |
-| **mTLS** | Mutual TLS - both sides prove identity with certificates (see [TLS](../iam/03-tls-and-certificates.md)) | Both assistants check badges |
+| **mTLS** | Mutual TLS - both sides prove identity with certificates (see [TLS](./04-tls-and-certificates.md)) | Both assistants check badges |
 | **Workload identity** | A strong identity per service, carried in its certificate | Your employee badge |
 | **SPIFFE** | Secure Production Identity Framework For Everyone - a standard for workload identities | The badge format |
 | **Authorization policy** | Rules for which service may call which, and how | "Sales may call Finance, only to read" |
@@ -144,7 +144,7 @@ sequenceDiagram
 | **Reliability** | Timeouts and retries | Set per route, centrally |
 | | **Outlier detection** | Remove instances that keep failing |
 | | Connection limits | Cap pending requests so one slow service can't drown callers |
-| | Smarter load balancing | Per **request**, even on long-lived HTTP/2 and gRPC connections (see [Load Balancers](./05-load-balancers.md)) |
+| | Smarter load balancing | Per **request**, even on long-lived HTTP/2 and gRPC connections (see [Load Balancers](./06-load-balancers.md)) |
 | **Traffic control** | Traffic splitting | Canary releases: 95% v1, 5% v2 |
 | | Header-based routing | Testers with `x-canary: true` go to v2 |
 | | Mirroring | Copy live traffic to v2 without affecting users |
@@ -206,7 +206,7 @@ spec:
 The identity comes from the pod's **Kubernetes service account**, so give each service its own service account.
 
 :::info[mTLS and OAuth tokens together]
-mTLS proves **which service** is calling. It doesn't say **which user** the call is for, or what that user may do. Keep passing user tokens and checking them in services (see [OAuth 2.0 in Depth](../iam/02-oauth.md)). Mesh policies can also check JWTs, but business rules belong in the service.
+mTLS proves **which service** is calling. It doesn't say **which user** the call is for, or what that user may do. Keep passing user tokens and checking them in services (see [OAuth 2.0 in Depth](../security/iam/02-oauth.md)). Mesh policies can also check JWTs, but business rules belong in the service.
 :::
 
 :::tip[Turning on STRICT safely]
@@ -433,5 +433,5 @@ In Spring Boot, Micrometer Tracing with OpenTelemetry handles that propagation, 
 ---
 
 :::info[Where to next]
-The mesh gives every call basic protection. [Resilience Patterns](../microservices/01-resilience-patterns.md) goes deeper on timeouts, retries, circuit breakers, and bulkheads, and how to choose between doing them in the mesh or in code. Go back to [API Gateways](./06-api-gateways.md) for traffic coming in, or to [TLS and Certificates](../iam/03-tls-and-certificates.md) for how mTLS works.
+The mesh gives every call basic protection. [Resilience Patterns](../microservices/01-resilience-patterns.md) goes deeper on timeouts, retries, circuit breakers, and bulkheads, and how to choose between doing them in the mesh or in code. Go back to [API Gateways](./07-api-gateways.md) for traffic coming in, or to [TLS and Certificates](./04-tls-and-certificates.md) for how mTLS works.
 :::

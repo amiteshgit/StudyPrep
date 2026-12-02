@@ -228,6 +228,6 @@ The phone uploads the file directly to object storage using a short-lived upload
 
 ---
 
-:::info[Next page]
+:::info[Where to next]
 Group chat showed what fan-out costs. In [News Feed](./07-news-feed.md) fan-out is the main problem: one post may need to reach millions of followers.
 :::

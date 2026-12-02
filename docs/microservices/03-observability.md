@@ -482,5 +482,5 @@ Check for a deploy or config change at the start time first. Many incidents are 
 ---
 
 :::info[Where to next]
-That completes the Microservices section: [Resilience Patterns](./01-resilience-patterns.md) keeps failures contained, [Kafka](./02-kafka.md) connects services through events, and observability shows you what is happening. For the network underneath, see [Service Mesh](../networking/07-service-mesh.md), which gives you many of these signals for free. For the production side of Spring Boot, see the Actuator and tracing questions in [Spring Boot Interview Questions](../spring-boot-interview.md).
+That completes the Microservices section: [Resilience Patterns](./01-resilience-patterns.md) keeps failures contained, [Kafka](./02-kafka.md) connects services through events, and observability shows you what is happening. For the network underneath, see [Service Mesh](../networking/08-service-mesh.md), which gives you many of these signals for free. For the production side of Spring Boot, see the Actuator and tracing questions in [Spring Boot Interview Questions](../spring-boot-interview.md).
 :::

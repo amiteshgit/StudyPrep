@@ -188,6 +188,8 @@ sequenceDiagram
 "Exactly-once delivery is impossible, but exactly-once processing is not." The rule of thumb: **at-least-once delivery plus idempotent processing**.
 :::
 
+**Go deeper:** how Kafka offsets, commits, and transactions give these guarantees is in [Kafka](../microservices/02-kafka.md).
+
 ---
 
 ## 6. Distributed locks and fencing tokens
@@ -258,6 +260,6 @@ Write the event into an outbox table in the same local transaction, then let a r
 
 ---
 
-:::info[Next page]
+:::info[Where to next]
 You now have the parts and the theory behind them. The rest of the course puts them to work, starting with a small, read-heavy design: the [URL Shortener](./04-url-shortener.md).
 :::

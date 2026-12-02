@@ -477,6 +477,6 @@ Number of Islands sinks cells **permanently**, because one cell can only belong 
 
 ---
 
-:::info[Next page]
+:::info[Where to next]
 Backtracking tries every path, which can be very slow (see the 3^L in the time). The last page shows how to avoid repeating work by remembering answers to smaller problems. This is **dynamic programming**. Continue with [Dynamic Programming](./05-dynamic-programming.md).
 :::

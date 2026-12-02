@@ -86,3 +86,12 @@ Estimates don't need to be exact. They tell you **which part will break first**.
 9. [Video Streaming](./09-video-streaming.md): direct uploads, transcoding pipelines, adaptive bitrate, and CDNs
 
 The designs reuse each other's ideas. The rate limiter appears again in notifications, and the CDN in news feed and video. Read them in order the first time.
+
+## Practise and go deeper
+
+| When you want to | Go to |
+| --- | --- |
+| Practise short "how would you..." questions | [System Design Q&A: How Would You...](../system-design-questions/01-how-would-you.md) |
+| Practise harder end-to-end designs (payments, ride matching, ticket booking, and more) | [System Design Q&A: Complex Designs](../system-design-questions/02-complex-designs.md) |
+| Understand the network under every design: DNS, TCP, HTTP, load balancers, gateways | [Networking](../networking/index.md) |
+| Go deeper on resilience, Kafka, and observability | [Microservices](../microservices/index.md) |

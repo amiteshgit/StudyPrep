@@ -221,6 +221,6 @@ Rate limiting stops one user from taking too much. Load shedding drops low-prior
 
 ---
 
-:::info[Next page]
+:::info[Where to next]
 Rate limits protect request-and-response APIs. In [Chat System](./06-chat-system.md) the connection stays open and messages flow both ways, which needs new techniques.
 :::

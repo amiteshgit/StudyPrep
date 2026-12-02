@@ -3,7 +3,7 @@ id: java-interview
 slug: /java-interview
 title: Java Interview Questions
 sidebar_label: Java
-sidebar_position: 3
+sidebar_position: 2
 description: Popular Java interview questions with simple answers and code.
 ---
 

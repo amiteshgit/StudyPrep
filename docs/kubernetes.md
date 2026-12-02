@@ -3,7 +3,7 @@ id: kubernetes
 slug: /kubernetes
 title: Kubernetes
 sidebar_label: Kubernetes
-sidebar_position: 5
+sidebar_position: 6
 description: Kubernetes explained step by step, covering containers, pods, nodes, worker nodes, the kubelet, clusters, namespaces, workloads, ReplicaSets, and Deployments, with diagrams, comparison tables, and interview questions.
 ---
 
@@ -723,6 +723,8 @@ flowchart LR
 
 An Ingress is cheaper than many load balancers, because **one** entry point can route to **many** services by path or host name. It needs an *ingress controller* installed in the cluster to do the work. The newer **Gateway API** is the modern way to do the same job.
 
+**Go deeper:** how Service names resolve is in [DNS](./networking/01-dns.md), how Services and Ingress balance traffic is in [Load Balancers](./networking/06-load-balancers.md), and how Ingress compares with a full API gateway is in [API Gateways](./networking/07-api-gateways.md).
+
 ---
 
 ## 13. Settings, secrets, and storage
@@ -803,6 +805,8 @@ resources:
 ```
 
 For Java, remember that the heap is only **part** of the memory. Metaspace, threads, and native memory need space too. Leave room, and set the heap as a share of the limit, for example `-XX:MaxRAMPercentage=70`. If the limit is too close to the heap size, the pod gets `OOMKilled` even though your code has no leak.
+
+**Go deeper:** for how load balancers use readiness and what a health check should test, see [Load Balancers](./networking/06-load-balancers.md).
 
 ---
 
@@ -931,12 +935,10 @@ Heap, metaspace, thread stacks, and native buffers all count toward the limit. S
 - Turn on graceful shutdown in Spring Boot (`server.shutdown=graceful`), so running requests finish.
 - Use a short `preStop` delay so the pod leaves the Service before it stops, and a PodDisruptionBudget to keep enough pods alive.
 
+**Go deeper:** connection draining and the deploy-time 502 problem are explained in [Load Balancers](./networking/06-load-balancers.md). For canary releases between services, see [Service Mesh](./networking/08-service-mesh.md).
+
 ---
 
 :::info[Where to next]
-Kubernetes is where your apps actually run. Revisit [Spring Boot Interview Questions](./spring-boot-interview.md) for the probes, graceful shutdown, and config ideas used here, and the [IAM](./iam/01-iam-basics.md) page for how access control and identities connect to RBAC and ServiceAccounts. To design the systems that run on top of it, see [System Design](./system-design/index.md).
-:::
-
-:::note[Looking for the earlier version?]
-The original, shorter version of this page is kept here: [Kubernetes (Original Version)](./kubernetes-original.md).
+Kubernetes is where your apps actually run. Revisit [Spring Boot Interview Questions](./spring-boot-interview.md) for the probes, graceful shutdown, and config ideas used here, and the [IAM](./security/iam/01-iam-basics.md) page for how access control and identities connect to RBAC and ServiceAccounts. For the network around the cluster, see the [Networking](./networking/index.md) section, especially [Service Mesh](./networking/08-service-mesh.md). To watch what runs in it, see [Observability](./microservices/03-observability.md). To design the systems that run on top of it, see [System Design](./system-design/index.md).
 :::

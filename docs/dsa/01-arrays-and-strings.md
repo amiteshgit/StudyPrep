@@ -373,6 +373,6 @@ Writing `a[0] - b[0]` can overflow for very large or very small numbers and give
 
 ---
 
-:::info[Next page]
+:::info[Where to next]
 So far we scanned arrays from left to right. Next we jump around arrays by **halving** them (binary search), rewire links in a list, and combine a map with a list to build a cache. Continue with [Searching, Linked Lists, and Design](./02-search-lists-design.md).
 :::

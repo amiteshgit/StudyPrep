@@ -383,5 +383,5 @@ flowchart TB
 ---
 
 :::info[Where to next]
-You have now seen the building blocks used in six course designs and six harder ones. Go back to [Building Blocks](../system-design/01-building-blocks.md) and [Distributed Systems](../system-design/02-distributed-systems.md) whenever an answer feels shaky. For running these systems in production, see [Kubernetes](../kubernetes.md), and for keeping them patched, [Vulnerability Remediation](../vulnerability-remediation/01-automated-remediation.md).
+You have now seen the building blocks used in six course designs and six harder ones. Go back to [Building Blocks](../system-design/01-building-blocks.md) and [Distributed Systems](../system-design/02-distributed-systems.md) whenever an answer feels shaky. For running these systems in production, see [Kubernetes](../kubernetes.md), and for keeping them patched, [Vulnerability Remediation](../security/vulnerability-remediation/01-automated-remediation.md).
 :::

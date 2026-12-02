@@ -3,7 +3,7 @@ id: spring-boot-interview
 slug: /spring-boot-interview
 title: Spring Boot Interview Questions
 sidebar_label: Spring Boot
-sidebar_position: 2
+sidebar_position: 3
 description: Popular Spring Boot interview questions with simple answers and code.
 ---
 
@@ -439,6 +439,8 @@ With `@RestController`, the return value is written straight to the response bod
 6. Your method runs.
 7. The return value is converted by an `HttpMessageConverter` (for example to JSON) and sent back.
 
+**Go deeper:** underneath Spring MVC, every request is plain HTTP. See [HTTP](./networking/05-http.md) for methods, status codes, headers, and caching.
+
 ### 24. Filter vs Interceptor vs AOP?
 
 **In short:** They run at three different levels.
@@ -770,6 +772,8 @@ connections = (database CPU cores × 2) + number of disks
 
 If `hikaricp.connections.pending` stays high, first look for slow queries and long transactions. Raise the pool size only when the database still has spare capacity.
 
+**Go deeper:** for what a pooled connection is at the network level, see [TCP](./networking/02-tcp.md). For pools as a way to contain failures, see bulkheads in [Resilience Patterns](./microservices/01-resilience-patterns.md).
+
 ---
 
 ## 6. Production Features
@@ -803,6 +807,8 @@ management.endpoint.health.probes.enabled=true
 
 With graceful shutdown, requests already running are allowed to finish before the server stops.
 
+**Go deeper:** see connection draining and the preStop delay in [Load Balancers](./networking/06-load-balancers.md).
+
 ### 36. How do you add a custom health check?
 
 **In short:** Implement `HealthIndicator`.
@@ -831,6 +837,8 @@ public class PaymentGatewayHealth implements HealthIndicator {
 **In short:** Pass a trace ID between services and put it in every log line.
 
 Use Micrometer Tracing (with OpenTelemetry) so trace and span IDs travel in request headers and appear in the logs. Combine this with JSON logs, a central place to search them (ELK or Loki), and metrics in Prometheus and Grafana.
+
+**Go deeper:** [Observability](./microservices/03-observability.md) covers metrics, structured logs, trace propagation, OpenTelemetry, and SLOs.
 
 ### 38. How do you cache results, and run background work?
 
@@ -895,6 +903,8 @@ spring.security.oauth2.resourceserver.jwt.issuer-uri=https://idp.example.com/rea
 ```
 
 Spring checks the token's signature, expiry, and issuer. Then use `@PreAuthorize("hasRole('ADMIN')")` on methods for finer rules. Use an existing identity provider instead of building your own login system.
+
+**Go deeper:** see [OAuth 2.0 in Depth](./security/iam/02-oauth.md) for how tokens are issued and checked across frontends and microservices.
 
 ---
 
@@ -1031,6 +1041,8 @@ private PaymentResult paymentFallback(Order order, Throwable t) {
 }
 ```
 
+**Go deeper:** [Resilience Patterns](./microservices/01-resilience-patterns.md) explains each pattern, how to combine them, and full Resilience4j configuration.
+
 ### 48. How do you keep data consistent across services?
 
 **In short:** Avoid distributed transactions. Use sagas and the outbox pattern instead.
@@ -1039,6 +1051,8 @@ private PaymentResult paymentFallback(Order order, Throwable t) {
 - **Outbox:** write your data **and** an event row in the same local transaction. A separate process then publishes the event. This avoids the "saved to the database but the message was lost" problem.
 
 Design consumers to handle the same message twice (idempotency), because delivery is usually "at least once".
+
+**Go deeper:** [Transactions Across Services](./system-design/03-distributed-transactions.md) for sagas and the outbox, and [Kafka](./microservices/02-kafka.md) for delivery guarantees and idempotent consumers.
 
 ### 49. The service is slow in production. How do you find the cause?
 
@@ -1051,6 +1065,8 @@ Design consumers to handle the same message twice (idempotency), because deliver
 5. Look at **GC logs** and memory: long pauses or a growing heap?
 6. Profile (JFR or async-profiler) if the cause is still unclear.
 7. Fix the one thing you found, then load-test to prove it.
+
+**Go deeper:** see the "checkout is slow" walk-through in [Observability](./microservices/03-observability.md).
 
 ### 50. How do you reduce startup time and memory?
 
@@ -1067,14 +1083,18 @@ Design consumers to handle the same message twice (idempotency), because deliver
 
 Good reasons to split: separate teams that need to release independently, parts that need to scale very differently, or strong isolation needs. Microservices add network failures, harder debugging, and data consistency problems, so each split should solve a real problem. Spring Modulith is a good way to keep a monolith clean and ready to split later.
 
+**Go deeper:** the [Microservices](./microservices/index.md) section covers what you take on when you split: failures, events, and observability.
+
 ### 52. How do you version an API?
 
 **In short:** Prefer adding things over changing them, and version only when you must break something.
 
 Common choices are a URL version (`/v1/orders`), a header, or a media type. Adding a new optional field is not a breaking change. Removing or renaming one is. Contract tests (Spring Cloud Contract or Pact) protect your consumers when you change things.
 
+**Go deeper:** gateways route versions and canaries at the edge. See [API Gateways](./networking/07-api-gateways.md).
+
 ---
 
-:::info[Next]
+:::info[Where to next]
 Spring Boot sits on top of Java, and interviewers jump between the two. Continue with [Java Interview Questions](./java-interview.md) for the language and JVM side.
 :::

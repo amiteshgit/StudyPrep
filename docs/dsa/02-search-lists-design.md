@@ -398,6 +398,6 @@ In an interview, write the **manual version first**. The interviewer wants to se
 
 ---
 
-:::info[Next page]
+:::info[Where to next]
 Binary search halves the data, and the LRU cache keeps data in order. Next we use two structures that **remember the best items so far**: a heap and a stack. Continue with [Heaps and Stacks](./03-heaps-and-stacks.md).
 :::

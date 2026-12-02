@@ -214,6 +214,6 @@ The app checks every minute or so for posts newer than the top one it has, or re
 
 ---
 
-:::info[Next page]
+:::info[Where to next]
 Feeds wait for users to come and look. In [Notification System](./08-notification-system.md) we go the other way and reach out to users by push, SMS, and email, reliably and without spamming them.
 :::

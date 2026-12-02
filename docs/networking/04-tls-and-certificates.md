@@ -1,14 +1,14 @@
 ---
 id: tls
-slug: /iam/tls
+slug: /networking/tls
 title: TLS and Certificates
-sidebar_label: 3. TLS and Certificates
+sidebar_label: 4. TLS and Certificates
 description: TLS, mTLS, keys, certificates, certificate chains, CAs, the handshake, cipher suites, and file formats like PEM, DER, PFX and PKCS 12, explained step by step with diagrams, commands, and Java and Spring Boot examples.
 ---
 
 # TLS and Certificates
 
-The [OAuth](./02-oauth.md) page kept saying "add **mTLS** between services" and "bind the token to a **certificate**". Every token on that page also travels inside **TLS**. This page explains that layer from the ground up: keys, certificates, chains, the handshake, cipher suites, mTLS, and all those file types (PEM, PFX, P12, JKS) that confuse almost everyone.
+The [TCP](./02-tcp.md) and [UDP and QUIC](./03-udp-and-quic.md) pages opened a connection to the server. But anyone on the path can still read it, and the client still doesn't know it reached the **real** server. **TLS** fixes both. It is also the layer the [OAuth](../security/iam/02-oauth.md) page relies on when it says "add **mTLS** between services" or "bind the token to a **certificate**". This page explains TLS from the ground up: keys, certificates, chains, the handshake, cipher suites, mTLS, and all those file types (PEM, PFX, P12, JKS) that confuse almost everyone.
 
 We will use one picture all the way through: **passports at a border**.
 
@@ -480,7 +480,7 @@ flowchart TB
 ```
 
 :::info[mTLS and OAuth answer different questions]
-mTLS proves **which workload** is calling. An OAuth token proves **who the call is for** and what it may do (see [OAuth 2.0 in Depth](./02-oauth.md)). Strong systems use both. mTLS can also **bind** a token to a client certificate, so a stolen token is useless without the matching private key.
+mTLS proves **which workload** is calling. An OAuth token proves **who the call is for** and what it may do (see [OAuth 2.0 in Depth](../security/iam/02-oauth.md)). Strong systems use both. mTLS can also **bind** a token to a client certificate, so a stolen token is useless without the matching private key.
 :::
 
 ---
@@ -858,5 +858,5 @@ Use ACME with cert-manager or a mesh CA, alert when any certificate is within a 
 ---
 
 :::info[Where to next]
-Go back to [OAuth 2.0 in Depth](./02-oauth.md) to see how tokens and mTLS work together between services, or to [IAM Basics](./01-iam-basics.md) for the wider picture of identity. To see where certificates live in a cluster (Secrets, Ingress), see [Kubernetes](../kubernetes.md). And to see how the client found the server's IP in the first place, read [DNS](../networking/01-dns.md).
+The connection is now private and the server is proven. Next, [HTTP](./05-http.md) shows the requests and responses that travel inside it. For how tokens and mTLS work together between services, see [OAuth 2.0 in Depth](../security/iam/02-oauth.md). To see where certificates live in a cluster (Secrets, Ingress), see [Kubernetes](../kubernetes.md).
 :::

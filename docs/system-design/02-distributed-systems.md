@@ -310,6 +310,6 @@ Only a node with votes from a majority can lead, and only one majority can exist
 
 ---
 
-:::info[Next page]
+:::info[Where to next]
 These ideas keep **one** piece of data correct across copies. In [Transactions Across Services](./03-distributed-transactions.md) the problem grows: one business action must change data owned by **several** services.
 :::

@@ -208,6 +208,6 @@ Java's old `Stack` class is slow because it is synchronized, and it is considere
 
 ---
 
-:::info[Next page]
+:::info[Where to next]
 We have worked with lines of data so far. Next, data that **branches and connects**: trees and graphs. We start with a tree, move on to grids and dependency graphs, and finish with backtracking. Continue with [Trees and Graphs](./04-trees-and-graphs.md).
 :::

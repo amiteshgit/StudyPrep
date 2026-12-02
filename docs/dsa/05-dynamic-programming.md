@@ -262,6 +262,6 @@ Start with the O(n²) DP, explain it clearly, and then offer the O(n log n) impr
 
 ---
 
-:::info[You finished the DSA section]
+:::info[Where to next]
 Look back at the pattern map on the [DSA overview](./index.md). Next time you meet a new problem, ask: "Which clue does this question have, and which pattern does it point to?" The more problems you place on that map, the faster you will recognize them.
 :::

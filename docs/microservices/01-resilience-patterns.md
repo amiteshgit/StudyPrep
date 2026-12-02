@@ -8,7 +8,7 @@ description: How to keep microservices working when their dependencies fail, cov
 
 # Resilience Patterns
 
-The [Service Mesh](../networking/07-service-mesh.md) page showed that retries and timeouts can be set as policy for every call. This page explains **why** those patterns exist, how each one works inside, and how to combine them in a Spring Boot service. In a system of many services, something is **always** failing somewhere. Resilience is not about preventing failures. It is about stopping **one** failure from spreading into **everyone's** failure.
+The [Service Mesh](../networking/08-service-mesh.md) page showed that retries and timeouts can be set as policy for every call. This page explains **why** those patterns exist, how each one works inside, and how to combine them in a Spring Boot service. In a system of many services, something is **always** failing somewhere. Resilience is not about preventing failures. It is about stopping **one** failure from spreading into **everyone's** failure.
 
 We will use one picture all the way through: **the electrical system of a house**.
 
@@ -259,7 +259,7 @@ The patterns so far protect a **caller** from its dependencies. A service also n
 
 | Technique | How |
 | --- | --- |
-| **Rate limiting** | Cap requests per client (often at the [gateway](../networking/06-api-gateways.md)), answer **429** |
+| **Rate limiting** | Cap requests per client (often at the [gateway](../networking/07-api-gateways.md)), answer **429** |
 | **Load shedding** | When overloaded, reject extra requests **early** with **503**, instead of accepting everything and becoming slow for everyone |
 | **Priority shedding** | Under load, drop low-priority work first (analytics, recommendations) and keep checkout |
 | **Adaptive concurrency limits** | Measure latency and automatically lower the number of requests in progress when latency rises |
@@ -407,7 +407,7 @@ class PaymentGateway {
 | Bulkheads | Yes | Connection pool limits | Per-route limits |
 | Rate limiting per client | Possible | Limited | **Best place** |
 
-The rule from the [Service Mesh](../networking/07-service-mesh.md) page applies: choose **one layer** to retry each call, and put anything that needs business knowledge in code.
+The rule from the [Service Mesh](../networking/08-service-mesh.md) page applies: choose **one layer** to retry each call, and put anything that needs business knowledge in code.
 
 ---
 
@@ -438,7 +438,7 @@ Resilience you haven't tested is a guess.
 | Fallback hides failures silently | Wrong data, nobody notices | Honest fallbacks, metrics, alerts |
 | One shared thread pool for every dependency | One slow dependency takes everything down | Bulkheads |
 | Unbounded queues | Overload becomes memory exhaustion | Bounded queues, load shedding |
-| Health check includes dependencies | One dependency down removes every instance (see [Load Balancers](../networking/05-load-balancers.md)) | Check only the instance itself |
+| Health check includes dependencies | One dependency down removes every instance (see [Load Balancers](../networking/06-load-balancers.md)) | Check only the instance itself |
 
 ---
 

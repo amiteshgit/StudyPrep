@@ -53,3 +53,36 @@
 
 /* Lines wider for code-heavy Q&A pages */
 .theme-doc-markdown { max-width: 52rem; }
+
+/* Section headings inside navbar dropdowns (for example "IAM" in Security) */
+.navbar-dropdown-header {
+  display: block;
+  padding: 0.4rem 0.75rem 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-600);
+}
+
+/* Slightly tighter navbar items so every track fits on one row */
+@media (min-width: 997px) {
+  .navbar__item {
+    padding: var(--ifm-navbar-item-padding-vertical) 0.55rem;
+  }
+}
+@media (min-width: 997px) {
+  .navbar__item,
+  .navbar__link {
+    white-space: nowrap;
+  }
+}
+@media (min-width: 997px) and (max-width: 1279px) {
+  .navbar__item {
+    padding: var(--ifm-navbar-item-padding-vertical) 0.35rem;
+    font-size: 0.88rem;
+  }
+  .navbar__title {
+    font-size: 0.95rem;
+  }
+}

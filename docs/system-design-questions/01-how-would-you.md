@@ -60,6 +60,8 @@ flowchart TB
 
 **Trade-off:** users wait, either in the waiting room or for an order email. That is much better than the site going down for everyone.
 
+**Go deeper:** [Load Balancers](../networking/06-load-balancers.md), and load shedding in [Resilience Patterns](../microservices/01-resilience-patterns.md).
+
 ### 2. The p99 latency of an API jumped from 200 ms to 2 seconds. How would you find the cause?
 
 **In short:** Narrow it down with data: when did it start, which requests are slow, and which step inside those requests takes the time.
@@ -84,6 +86,8 @@ flowchart TD
 | A "noisy neighbour" on the same host | Host CPU steal, or other pods on the same node |
 
 **Why p99 and not the average?** The average hides the slowest 1% of requests. A user who loads a page that makes 50 calls almost always hits one of those slow ones.
+
+**Go deeper:** [Observability](../microservices/03-observability.md) for percentiles, traces, and a full debugging walk-through.
 
 ### 3. One key is far hotter than all the others. How would you handle it?
 
@@ -293,6 +297,8 @@ stateDiagram-v2
 
 In Spring Boot, Resilience4j provides all four.
 
+**Go deeper:** [Resilience Patterns](../microservices/01-resilience-patterns.md) covers timeouts, circuit breakers, bulkheads, and fallbacks in detail.
+
 ### 12. How would you add retries without making an outage worse?
 
 **In short:** Retry only safe operations, with exponential backoff and jitter, a small retry limit, and an idempotency key.
@@ -311,6 +317,8 @@ flowchart TB
 - **Retry budget:** allow retries up to, say, 10% of normal traffic. During an outage, retries stop instead of tripling the load.
 - **Jitter** spreads the retries out, so thousands of clients don't retry at the same moment.
 - A retry of a payment must not charge twice. That needs an **idempotency key** (question 15).
+
+**Go deeper:** backoff, jitter, retry budgets, and choosing one retry layer are in [Resilience Patterns](../microservices/01-resilience-patterns.md) and [Service Mesh](../networking/08-service-mesh.md).
 
 ### 13. How would you keep a service running if a whole cloud region goes down?
 
@@ -340,6 +348,8 @@ Two numbers drive the design:
 
 **Test the failover regularly.** A failover that has never been run is a guess, not a plan.
 
+**Go deeper:** global load balancing with DNS and anycast is in [Load Balancers](../networking/06-load-balancers.md) and [DNS](../networking/01-dns.md).
+
 ### 14. How would you roll out a risky change safely?
 
 **In short:** Ship it hidden behind a feature flag, turn it on for a small share of users, watch the metrics, and roll back automatically if they get worse.
@@ -359,6 +369,8 @@ flowchart TB
 - A **canary** sends a small share of traffic to the new version and compares error rate and latency with the old one.
 - Decide the "stop" thresholds **before** the rollout, not while looking at the graphs.
 - Database changes must work with both versions at once. Use expand and contract (question 6).
+
+**Go deeper:** weighted routing and automated canaries are in [Service Mesh](../networking/08-service-mesh.md) and [API Gateways](../networking/07-api-gateways.md).
 
 ---
 
@@ -389,6 +401,8 @@ sequenceDiagram
 - Keep keys for a limited time, for example 24 hours.
 
 The same idea for consumers of a queue is in [idempotent consumers](../system-design/03-distributed-transactions.md#5-idempotent-consumers-and-exactly-once).
+
+**Go deeper:** idempotency keys in [Resilience Patterns](../microservices/01-resilience-patterns.md), and safe vs idempotent methods in [HTTP](../networking/05-http.md).
 
 ### 16. How would you generate unique IDs across hundreds of servers?
 
@@ -431,6 +445,8 @@ flowchart LR
 - Watch out for retries that reorder events. Include a version number, and have consumers ignore anything older than what they have already seen.
 - More partitions means more parallel consumers, but adding partitions later moves keys, so plan the count early.
 
+**Go deeper:** keys, partitions, and consumer groups are explained in [Kafka](../microservices/02-kafka.md).
+
 ### 18. How would you handle a request that takes 10 minutes, such as a big report?
 
 **In short:** Make it asynchronous: accept the request, return a job ID at once, do the work in the background, and let the client poll or get notified.
@@ -457,6 +473,6 @@ sequenceDiagram
 
 ---
 
-:::info[Next page]
+:::info[Where to next]
 These questions each focus on one problem. [Complex Designs](./02-complex-designs.md) puts many of them together in six harder end-to-end designs: payments, ride matching, ticket booking, collaborative editing, a job scheduler, and search autocomplete.
 :::

@@ -8,7 +8,7 @@ description: How DNS works, from the name tree and resolvers to caching, TTLs, r
 
 # DNS
 
-The [TLS and Certificates](../iam/03-tls-and-certificates.md) page started with a client connecting to `orders.example.com` and checking its certificate. But a network can't send anything to a **name**. It needs an **IP address**, such as `93.184.215.14`. Turning the name into the address is the job of **DNS**, and it happens before almost every connection you make.
+The [TLS and Certificates](./04-tls-and-certificates.md) page started with a client connecting to `orders.example.com` and checking its certificate. But a network can't send anything to a **name**. It needs an **IP address**, such as `93.184.215.14`. Turning the name into the address is the job of **DNS**, and it happens before almost every connection you make.
 
 We will use one picture all the way through: **finding a house in a big country**.
 
@@ -274,7 +274,7 @@ flowchart TB
 | **DKIM** (DomainKeys Identified Mail) | The public key that checks email signatures |
 | **DMARC** (Domain-based Message Authentication, Reporting and Conformance) | What to do with email that fails SPF or DKIM |
 | **Domain ownership proof** | A token for Google, Microsoft, GitHub, and others |
-| **Certificate issuing** | The ACME **DNS-01** challenge (see [TLS and Certificates](../iam/03-tls-and-certificates.md)) |
+| **Certificate issuing** | The ACME **DNS-01** challenge (see [TLS and Certificates](./04-tls-and-certificates.md)) |
 
 ---
 
@@ -548,5 +548,5 @@ DNSSEC is enabled by the zone owner and checked by resolvers, using a chain of k
 ---
 
 :::info[Where to next]
-Next, [TCP](./02-tcp.md) shows how the client opens a reliable connection to that address, and [HTTP](./04-http.md) shows what it says once connected. DNS tells the client **where** to connect. [TLS and Certificates](../iam/03-tls-and-certificates.md) shows how it then checks **who** is there and encrypts the connection. For DNS inside a cluster, see Services in [Kubernetes](../kubernetes.md). For load balancers, CDNs, and multi-region routing, see [System Design](../system-design/index.md).
+Next, [TCP](./02-tcp.md) shows how the client opens a reliable connection to that address, and [HTTP](./05-http.md) shows what it says once connected. DNS tells the client **where** to connect. [TLS and Certificates](./04-tls-and-certificates.md) shows how it then checks **who** is there and encrypts the connection. For DNS inside a cluster, see Services in [Kubernetes](../kubernetes.md). For load balancers, CDNs, and multi-region routing, see [System Design](../system-design/index.md).
 :::

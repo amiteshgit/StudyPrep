@@ -187,6 +187,6 @@ One hot key lives in the cache, and redirects never reach the store. Keep a smal
 
 ---
 
-:::info[Next page]
+:::info[Where to next]
 A viral link or a bad bot can flood any service. In [Rate Limiter](./05-rate-limiter.md) we build the guard that sits in front of systems like this one.
 :::
