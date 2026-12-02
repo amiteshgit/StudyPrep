@@ -694,5 +694,5 @@ Choose SSE when only the server sends updates: it is simple, works through proxi
 ---
 
 :::info[Where to next]
-You have now followed a request all the way: [DNS](./01-dns.md) finds the server, [TLS](../iam/03-tls-and-certificates.md) secures the connection, and HTTP carries the request and response. To see who is allowed to make the request, read [OAuth 2.0 in Depth](../iam/02-oauth.md). To see HTTP at scale with load balancers, CDNs, and caches, see [System Design](../system-design/index.md).
+You have now followed a request all the way: [DNS](./01-dns.md) finds the server, [TLS](../iam/03-tls-and-certificates.md) secures the connection, and HTTP carries the request and response. To see who is allowed to make the request, read [OAuth 2.0 in Depth](../iam/02-oauth.md). Next, [Load Balancers](./05-load-balancers.md) shows how requests are spread across many servers. To see HTTP at scale with CDNs and caches, see [System Design](../system-design/index.md).
 :::

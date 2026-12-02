@@ -64,6 +64,8 @@ flowchart LR
 If a server keeps no user data in its own memory, any server can handle any request. Keep sessions in a shared cache or in a token such as a JWT. You can then add or remove servers freely. This is called **horizontal scaling**.
 :::
 
+For layer 4 vs layer 7, health checks, draining, and more algorithms, see [Load Balancers](../networking/05-load-balancers.md).
+
 ---
 
 ## 2. Caching

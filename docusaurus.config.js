@@ -102,6 +102,7 @@ const config = {
               { label: 'Networking: TCP', to: '/networking/tcp' },
               { label: 'Networking: UDP and QUIC', to: '/networking/udp-and-quic' },
               { label: 'Networking: HTTP', to: '/networking/http' },
+              { label: 'Networking: Load Balancers', to: '/networking/load-balancers' },
             ],
           },
           {
