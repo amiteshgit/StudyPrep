@@ -99,6 +99,7 @@ const config = {
               { label: 'Q&A: How Would You...', to: '/system-design-questions' },
               { label: 'Q&A: Complex Designs', to: '/system-design-questions/complex-designs' },
               { label: 'Networking: DNS', to: '/networking/dns' },
+              { label: 'Networking: TCP', to: '/networking/tcp' },
               { label: 'Networking: HTTP', to: '/networking/http' },
             ],
           },

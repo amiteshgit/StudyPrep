@@ -2,13 +2,13 @@
 id: http
 slug: /networking/http
 title: HTTP
-sidebar_label: 2. HTTP
+sidebar_label: 3. HTTP
 description: How HTTP works, covering requests and responses, methods, status codes, headers, cookies, connections, HTTP/1.1 vs HTTP/2 vs HTTP/3, caching, CORS, proxies, WebSockets and SSE, Java and Spring Boot clients, security headers, and troubleshooting, with diagrams.
 ---
 
 # HTTP
 
-The [DNS](./01-dns.md) page turned a name into an IP address. The [TLS](../iam/03-tls-and-certificates.md) page then opened a safe, encrypted connection to that IP. But a connection is just a pipe for bytes. **HTTP** is the language spoken inside that pipe: how a client asks for something and how a server answers. Every REST API, every web page, and most calls between microservices use it.
+The [DNS](./01-dns.md) page turned a name into an IP address. [TCP](./02-tcp.md) opened a reliable connection to it, and [TLS](../iam/03-tls-and-certificates.md) made that connection private. But a connection is just a pipe for bytes. **HTTP** is the language spoken inside that pipe: how a client asks for something and how a server answers. Every REST API, every web page, and most calls between microservices use it.
 
 We will use one picture all the way through: **ordering at a restaurant**.
 
@@ -71,7 +71,7 @@ flowchart TB
 | Layer | Job | Page |
 | --- | --- | --- |
 | DNS | Find the IP for a name | [DNS](./01-dns.md) |
-| TCP or QUIC | Deliver bytes reliably and in order | This page, section 8 |
+| TCP or QUIC | Deliver bytes reliably and in order | [TCP](./02-tcp.md), and section 8 here |
 | TLS | Encrypt and prove who the server is | [TLS and Certificates](../iam/03-tls-and-certificates.md) |
 | **HTTP** | Say what you want and get an answer | This page |
 
