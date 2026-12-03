@@ -20,7 +20,27 @@ const config = {
     hooks: { onBrokenMarkdownLinks: 'warn' },
   },
 
-  themes: ['@docusaurus/theme-mermaid'],
+  themes: [
+    '@docusaurus/theme-mermaid',
+    [
+      // Offline search: the index is built with the site, no external service
+      '@easyops-cn/docusaurus-search-local',
+      /** @type {import('@easyops-cn/docusaurus-search-local').PluginOptions} */
+      ({
+        hashed: true,
+        language: ['en'],
+        indexDocs: true,
+        indexBlog: false,
+        indexPages: false,
+        docsRouteBasePath: '/',
+        highlightSearchTermsOnTargetPage: true,
+        explicitSearchResultPath: true,
+        searchResultLimits: 10,
+        searchResultContextMaxLength: 60,
+        searchBarShortcutHint: false,   // Ctrl+K still works, the label just takes navbar space
+      }),
+    ],
+  ],
 
   i18n: { defaultLocale: 'en', locales: ['en'] },
 
@@ -147,7 +167,13 @@ const config = {
             ],
           },
           { to: '/ai-engineering', label: 'AI Engineering', position: 'left' },
-          { href: 'https://github.com/amiteshgit/StudyPrep', label: 'GitHub', position: 'right' },
+          { type: 'search', position: 'right' },
+          {
+            href: 'https://github.com/amiteshgit/StudyPrep',
+            position: 'right',
+            className: 'header-github-link',
+            'aria-label': 'GitHub repository',
+          },
         ],
       },
       docs: { sidebar: { hideable: true, autoCollapseCategories: true } },
